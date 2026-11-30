@@ -562,7 +562,7 @@ svg {
   font-size: 14px;
   line-height: 1.85;
 }
-.project-card__screenshot {
+.project-card .project-screenshot {
   margin-bottom: 20px;
 }
 .project-card__highlights {
