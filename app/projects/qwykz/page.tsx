@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ProjectScreenshots } from "@/components/site/project-screenshots";
 import {
   ArrowRightIcon,
   ArrowUpRightIcon,
@@ -8,8 +9,10 @@ import {
 import { QwykzWalkthrough } from "@/components/site/qwykz-walkthrough";
 import { qwykzDownloadEvidence, qwykzTokenEvidence } from "@/lib/project-evidence";
 import { featuredProjects } from "@/lib/portfolio-data";
+import { projectScreenshots } from "@/lib/project-screenshots";
 
 const project = featuredProjects.find(({ slug }) => slug === "qwykz")!;
+const screenshots = projectScreenshots[project.slug];
 
 export const metadata: Metadata = {
   title: "Qwykz case study",
@@ -103,6 +106,8 @@ export default function QwykzCaseStudyPage() {
           </div>
         </dl>
       </header>
+
+      {screenshots ? <ProjectScreenshots screenshots={screenshots} /> : null}
 
       <section className="case-study__section">
         <p className="case-study__label">01 / Context</p>

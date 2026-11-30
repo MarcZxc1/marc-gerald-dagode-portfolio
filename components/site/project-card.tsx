@@ -1,6 +1,8 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRightIcon, ArrowUpRightIcon } from "@/components/ui/icons";
-import { featuredProjects } from "@/lib/portfolio-data";
+import type { featuredProjects } from "@/lib/portfolio-data";
+import { projectScreenshots } from "@/lib/project-screenshots";
 
 type Project = (typeof featuredProjects)[number];
 
@@ -11,6 +13,7 @@ type ProjectCardProps = {
 
 export function ProjectCard({ detailed = false, project }: ProjectCardProps) {
   const hasCaseStudy = Boolean(project.caseStudyHref);
+  const screenshot = projectScreenshots[project.slug]?.[0];
 
   return (
     <article
@@ -45,6 +48,14 @@ export function ProjectCard({ detailed = false, project }: ProjectCardProps) {
         )}
       </h2>
       <p className="project-card__summary">{project.summary}</p>
+      {screenshot ? (
+        <Image
+          alt={screenshot.alt}
+          className="project-screenshot__image project-card__screenshot"
+          sizes="(max-width: 640px) calc(100vw - 40px), (max-width: 900px) calc(50vw - 52px), (max-width: 1216px) calc(50vw - 68px), 540px"
+          src={screenshot.image}
+        />
+      ) : null}
       {detailed ? (
         <ul className="project-card__highlights">
           {project.highlights.map((highlight) => (

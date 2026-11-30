@@ -17,7 +17,7 @@ export function SiteHeader() {
     <header className="site-header">
       <div className="shell site-header__inner">
         <Link aria-label="Marc Gerald Dagode — home" className="brand" href="/">
-          md<span className="accent">.</span>
+          <span className="accent">.</span>md
         </Link>
         <nav aria-label="Main navigation" className="site-nav">
           {navigation.map((item) => (

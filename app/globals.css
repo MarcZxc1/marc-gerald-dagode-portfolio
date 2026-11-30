@@ -562,6 +562,9 @@ svg {
   font-size: 14px;
   line-height: 1.85;
 }
+.project-card__screenshot {
+  margin-bottom: 20px;
+}
 .project-card__highlights {
   display: grid;
   gap: 8px;
@@ -967,6 +970,52 @@ svg {
 
 .case-study__facts dd {
   color: var(--foreground-muted);
+}
+
+.case-study__screenshots {
+  display: grid;
+  gap: 24px;
+  padding-block: clamp(32px, 6vw, 64px);
+  border-bottom: 1px solid var(--border);
+}
+
+.case-study__screenshots h2 {
+  font-size: clamp(24px, 3vw, 30px);
+  font-weight: 650;
+  letter-spacing: -0.035em;
+}
+
+.project-screenshot {
+  margin: 0;
+}
+
+.project-screenshot__image {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.project-screenshot figcaption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0 16px;
+  padding-top: 10px;
+  color: var(--foreground-muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.project-screenshot figcaption a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--brand);
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 .case-study__section {
