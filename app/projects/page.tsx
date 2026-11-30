@@ -4,6 +4,12 @@ import { ProjectCard } from "@/components/site/project-card";
 import { LinkButton } from "@/components/ui/link-button";
 import { GithubIcon } from "@/components/ui/icons";
 import { featuredProjects, profile } from "@/lib/portfolio-data";
+import { projectScreenshots } from "@/lib/project-screenshots";
+
+const workProjects = [
+  ...featuredProjects.filter(({ slug }) => projectScreenshots[slug]),
+  ...featuredProjects.filter(({ slug }) => !projectScreenshots[slug]),
+];
 
 export const metadata: Metadata = {
   title: "Work",
@@ -25,7 +31,7 @@ export default function ProjectsPage() {
         title="Things I’ve built."
       />
       <div className="project-grid project-grid--all">
-        {featuredProjects.map((project) => (
+        {workProjects.map((project) => (
           <ProjectCard detailed key={project.slug} project={project} />
         ))}
       </div>
